@@ -5,12 +5,11 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: "1"
 spec:
+  backoffLimit: 0
   template:
     spec:
-      containers:
-      - name: alpine
-        image: alpine:3.20
-        command: ["sleep", "5"]
       restartPolicy: Never
-  backoffLimit: 0
-
+      containers:
+        - name: verify
+          image: alpine:3.20
+          command: ["sleep", "2"]
